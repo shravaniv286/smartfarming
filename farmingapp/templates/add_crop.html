@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Crop - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h1>Add Crop</h1>
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="id_crop_name">Crop Name</label>
+            <input type="text" id="id_crop_name" name="crop_name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="id_season">Season</label>
+            <input type="text" id="id_season" name="season" required>
+        </div>
+
+        <div class="form-group">
+            <label for="id_soil_type">Soil Type</label>
+            <input type="text" id="id_soil_type" name="soil_type" required>
+        </div>
+
+        <button type="submit" class="btn">Add Crop</button>
+        <a href="{% url 'crop_list' %}" class="btn" style="margin-left: 10px;">Back to Crops</a>
+    </form>
+</div>
+{% endblock %}

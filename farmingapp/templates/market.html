@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Market Prices - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Today's Market Crop Prices</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Crop</th>
+                <th>Market</th>
+                <th>Price (₹/Quintal)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Rice</td>
+                <td>Bangalore</td>
+                <td>3200</td>
+            </tr>
+            <tr>
+                <td>Wheat</td>
+                <td>Mysore</td>
+                <td>2800</td>
+            </tr>
+            <tr>
+                <td>Tomato</td>
+                <td>Kolar</td>
+                <td>1500</td>
+            </tr>
+            <tr>
+                <td>Onion</td>
+                <td>Hubli</td>
+                <td>2200</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

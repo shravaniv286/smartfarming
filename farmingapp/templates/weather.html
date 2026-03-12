@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Weather - Smart Farming{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Weather Information</h1>
+
+    {% if weather %}
+        <p>Location: {{ weather.location }}</p>
+        <p>Temperature: {{ weather.temperature }} °C</p>
+        <p>Humidity: {{ weather.humidity }} %</p>
+    {% else %}
+        <p>No weather data available yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

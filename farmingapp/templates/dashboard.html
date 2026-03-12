@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Smart Farming{% endblock %}
+
+{% block content %}
+<h1>Farmer Dashboard</h1>
+
+<div class="stats">
+    <div class="stat">
+        <h3>Crop Yield</h3>
+        <p>85%</p>
+    </div>
+    <div class="stat">
+        <h3>Weather</h3>
+        <p id="weather-info">Sunny, 25°C</p>
+    </div>
+    <div class="stat">
+        <h3>Soil Health</h3>
+        <p>Good</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Crop Statistics</h3>
+    <div class="chart-container">
+        <canvas id="yield-chart"></canvas>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Recent Records</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Crop</th>
+                <th>Yield</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Rice</td>
+                <td>50 tons</td>
+                <td>2023-10-01</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h3>Add Crop Data</h3>
+    <form id="crop-form" onsubmit="return validateForm('crop-form')">
+        <div class="form-group">
+            <label for="crop">Crop</label>
+            <input type="text" id="crop" required>
+        </div>
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof renderChart === 'function') {
+        renderChart('yield-chart', {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+            values: [10, 15, 12, 18, 20]
+        });
+    }
+});
+</script>
+{% endblock %}
